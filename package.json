@@ -1,0 +1,240 @@
+{
+  "name": "launchpilot",
+  "displayName": "LaunchPilot",
+  "description": "Detects project services, starts them in order, waits for readiness, and opens the frontend.",
+  "version": "0.1.0",
+  "publisher": "launchpilot",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0",
+    "node": ">=20.0.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "keywords": [
+    "fullstack",
+    "orchestrator",
+    "docker",
+    "dev-server",
+    "health-check"
+  ],
+  "activationEvents": [
+    "onView:launchpilot.services",
+    "onCommand:launchpilot.runActiveFile",
+    "onCommand:launchpilot.stopActiveRun",
+    "onCommand:launchpilot.startLiveServer",
+    "onCommand:launchpilot.stopLiveServer",
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/docker-compose.yml",
+    "workspaceContains:**/docker-compose.yaml",
+    "workspaceContains:**/compose.yml",
+    "workspaceContains:**/compose.yaml",
+    "workspaceContains:**/pyproject.toml",
+    "workspaceContains:**/requirements.txt",
+    "workspaceContains:**/Pipfile",
+    "workspaceContains:**/manage.py",
+    "workspaceContains:**/go.mod",
+    "workspaceContains:**/Cargo.toml",
+    "workspaceContains:**/pom.xml",
+    "workspaceContains:**/build.gradle",
+    "workspaceContains:**/build.gradle.kts",
+    "workspaceContains:**/Gemfile",
+    "workspaceContains:**/composer.json",
+    "workspaceContains:**/*.csproj",
+    "workspaceContains:.vscode/launchpilot.json"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "launchpilot",
+          "title": "LaunchPilot",
+          "icon": "resources/launchpilot.svg"
+        }
+      ]
+    },
+    "views": {
+      "launchpilot": [
+        {
+          "id": "launchpilot.services",
+          "name": "Services"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "launchpilot.scanProject",
+        "title": "LaunchPilot: Scan Project",
+        "icon": "$(search)"
+      },
+      {
+        "command": "launchpilot.startAll",
+        "title": "LaunchPilot: Start All",
+        "icon": "$(play)"
+      },
+      {
+        "command": "launchpilot.stopAll",
+        "title": "LaunchPilot: Stop All",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "launchpilot.startService",
+        "title": "LaunchPilot: Start Service",
+        "icon": "$(play)"
+      },
+      {
+        "command": "launchpilot.stopService",
+        "title": "LaunchPilot: Stop Service",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "launchpilot.restartService",
+        "title": "LaunchPilot: Restart Service",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "launchpilot.viewLogs",
+        "title": "LaunchPilot: View Service Logs",
+        "icon": "$(output)"
+      },
+      {
+        "command": "launchpilot.runActiveFile",
+        "title": "LaunchPilot: Run Active File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "launchpilot.stopActiveRun",
+        "title": "LaunchPilot: Stop Active Run",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "launchpilot.startLiveServer",
+        "title": "LaunchPilot: Start Live Server",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "launchpilot.stopLiveServer",
+        "title": "LaunchPilot: Stop Live Server",
+        "icon": "$(debug-stop)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "launchpilot.runActiveFile",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus && resourceScheme == file"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "launchpilot.startAll",
+          "when": "view == launchpilot.services",
+          "group": "navigation@1"
+        },
+        {
+          "command": "launchpilot.stopAll",
+          "when": "view == launchpilot.services",
+          "group": "navigation@2"
+        },
+        {
+          "command": "launchpilot.scanProject",
+          "when": "view == launchpilot.services",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "launchpilot.runActiveFile",
+          "when": "editorTextFocus && resourceScheme == file",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "launchpilot.startService",
+          "when": "view == launchpilot.services && (viewItem == service-idle || viewItem == service-failed)",
+          "group": "inline@1"
+        },
+        {
+          "command": "launchpilot.stopService",
+          "when": "view == launchpilot.services && (viewItem == service-running || viewItem == service-starting || viewItem == service-waiting)",
+          "group": "inline@2"
+        },
+        {
+          "command": "launchpilot.restartService",
+          "when": "view == launchpilot.services && viewItem == service-running",
+          "group": "inline@3"
+        },
+        {
+          "command": "launchpilot.viewLogs",
+          "when": "view == launchpilot.services",
+          "group": "inline@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LaunchPilot",
+      "properties": {
+        "launchpilot.browser": {
+          "type": "string",
+          "enum": ["external", "simpleBrowser"],
+          "default": "external",
+          "description": "Browser used when opening the static live server."
+        },
+        "launchpilot.autoStartDocker": {
+          "type": "boolean",
+          "default": true,
+          "description": "Attempt to start Docker Desktop or Colima when Compose infrastructure is configured and the Docker daemon is unavailable."
+        },
+        "launchpilot.autoOpenBrowser": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the primary frontend in the system browser after backend services settle and the frontend passes an HTTP readiness check."
+        },
+        "launchpilot.runner.saveBeforeRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save a dirty file before running it."
+        },
+        "launchpilot.runner.executors": {
+          "type": "object",
+          "default": {},
+          "description": "Additional file-extension executors. Each entry defines a command and arguments; use {file}, {cwd}, {workspace}, or {basename} placeholders.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["command", "args"],
+            "properties": {
+              "command": { "type": "string" },
+              "args": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test out/test/*.test.js",
+    "package": "npm run typecheck && node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.93.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  }
+}
