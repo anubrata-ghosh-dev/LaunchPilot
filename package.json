@@ -2,6 +2,10 @@
   "name": "launchpilot",
   "displayName": "LaunchPilot",
   "description": "Detects project services, starts them in order, waits for readiness, and opens the frontend.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anubrata-ghosh-dev/LaunchPilot.git"
+  },
   "version": "0.1.0",
   "publisher": "launchpilot",
   "license": "MIT",
