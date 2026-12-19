@@ -6,8 +6,9 @@
     "type": "git",
     "url": "https://github.com/anubrata-ghosh-dev/LaunchPilot.git"
   },
+  "icon": "resources/launchpilot.png",
   "version": "0.1.0",
-  "publisher": "launchpilot",
+  "publisher": "anubrata-ghosh-dev",
   "license": "MIT",
   "engines": {
     "vscode": "^1.93.0",
@@ -225,12 +226,13 @@
     }
   },
   "scripts": {
-    "compile": "tsc --noEmit",
+    "compile": "npm run typecheck && node esbuild.mjs --production",
     "build": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "tsc && node --test out/test/*.test.js",
-    "package": "npm run typecheck && node esbuild.mjs --production"
+    "package": "npm run compile",
+    "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
